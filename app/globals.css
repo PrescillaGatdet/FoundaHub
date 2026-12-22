@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Founda design system
+
+   One brand colour used sparingly, neutral surfaces, thin borders, almost no
+   shadow. Type and spacing carry the hierarchy. Every colour is a token that
+   flips between light and dark, so components never hard-code a mode.
+   ========================================================================== */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f3f4f2;
+  --surface: #ffffff;
+  --surface-2: #f7f8f6;
+  --surface-3: #eef0ed;
+  --border: #e1e4df;
+  --border-strong: #cbd0c9;
+
+  /* Text */
+  --text: #181b1a;
+  --text-muted: #565d5a;
+  --text-subtle: #7f8783;
+
+  /* Brand: deep pine. Buttons, links, the active item. Nowhere else. */
+  --brand: #0e6b5c;
+  --brand-hover: #0a5a4d;
+  --brand-soft: #e5f1ee;
+  --brand-text: #0b5f52;
+  --on-brand: #ffffff;
+
+  /* Status */
+  --success: #1c7c4a;
+  --success-soft: #e6f3eb;
+  --warning: #9a5b00;
+  --warning-soft: #fbf1e0;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --live: #d92d20;
+
+  --focus: #0e6b5c;
+  --shadow-pop: 0 8px 24px -6px rgb(16 24 20 / 0.16), 0 2px 6px -2px rgb(16 24 20 / 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0e1110;
+  --surface: #161a19;
+  --surface-2: #1b201f;
+  --surface-3: #232927;
+  --border: #282e2c;
+  --border-strong: #3a423f;
+
+  --text: #e9ecea;
+  --text-muted: #a4aca8;
+  --text-subtle: #7b8480;
+
+  --brand: #2a9d86;
+  --brand-hover: #34b097;
+  --brand-soft: #15302a;
+  --brand-text: #5fcbb3;
+  --on-brand: #ffffff;
+
+  --success: #4cbf80;
+  --success-soft: #14291d;
+  --warning: #e3a33b;
+  --warning-soft: #2c2213;
+  --danger: #f2776b;
+  --danger-soft: #34191a;
+  --live: #f04438;
+
+  --focus: #5fcbb3;
+  --shadow-pop: 0 10px 30px -8px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
+  --color-on-brand: var(--on-brand);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-live: var(--live);
+
+  /* Older screens still use the stock slate and indigo scales. Pointing them
+     at the theme keeps those screens readable in both modes until each one is
+     rebuilt on the tokens above. */
+  --color-slate-50: var(--surface-2);
+  --color-slate-100: var(--surface-3);
+  --color-slate-200: var(--border);
+  --color-slate-300: var(--border-strong);
+  --color-slate-400: var(--text-subtle);
+  --color-slate-500: var(--text-subtle);
+  --color-slate-600: var(--text-muted);
+  --color-slate-700: var(--text-muted);
+  --color-slate-800: var(--text);
+  --color-slate-900: var(--text);
+  --color-indigo-50: var(--brand-soft);
+  --color-indigo-100: var(--brand-soft);
+  --color-indigo-200: var(--brand-soft);
+  --color-indigo-500: var(--brand);
+  --color-indigo-600: var(--brand);
+  --color-indigo-700: var(--brand-text);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-pop: var(--shadow-pop);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand-soft);
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-quiet {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-[13px];
+  }
+  .btn-primary {
+    @apply bg-brand text-on-brand hover:bg-brand-hover;
+  }
+  .btn-secondary {
+    @apply border border-brand text-brand-text hover:bg-brand-soft;
+  }
+  .btn-ghost {
+    @apply border border-line-strong bg-surface text-ink hover:bg-surface-2;
+  }
+  .btn-quiet {
+    @apply px-2.5 font-medium text-muted hover:bg-surface-3 hover:text-ink;
+  }
+
+  .input {
+    @apply h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-subtle outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  textarea.input {
+    @apply h-auto py-2.5;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink;
+  }
+
+  .chip {
+    @apply inline-flex h-6 items-center gap-1 rounded-md bg-surface-3 px-2 text-xs font-medium text-muted;
+  }
+  /* Kept for older screens. */
+  .tag-chip {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium;
+  }
+
+  .section-title {
+    @apply text-base font-semibold text-ink;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold text-subtle;
+  }
+  .link {
+    @apply font-semibold text-brand-text hover:underline;
+  }
+
+  /* Long-form text from lib/markdown (blog posts, lessons). */
+  .prose-founda {
+    @apply text-[16px] leading-[1.75] text-ink;
+  }
+  .prose-founda > * + * {
+    @apply mt-4;
+  }
+  .prose-founda h2 {
+    @apply mt-9 text-xl font-semibold leading-snug tracking-tight;
+  }
+  .prose-founda h3 {
+    @apply mt-7 text-[17px] font-semibold leading-snug;
+  }
+  .prose-founda ul {
+    @apply list-disc space-y-1.5 pl-6;
+  }
+  .prose-founda ol {
+    @apply list-decimal space-y-1.5 pl-6;
+  }
+  .prose-founda blockquote {
+    @apply border-l-2 border-brand pl-4 text-muted;
+  }
+  .prose-founda a {
+    @apply font-medium text-brand-text underline underline-offset-2;
+  }
+  .prose-founda code {
+    @apply rounded bg-surface-3 px-1 py-0.5 font-mono text-[0.88em];
+  }
+  .prose-founda pre {
+    @apply overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-sm leading-relaxed;
+  }
+  .prose-founda pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-founda hr {
+    @apply my-8 border-line;
+  }
+}

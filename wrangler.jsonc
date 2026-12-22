@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "founda",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "founda" }],
+  "observability": { "enabled": true },
+
+  // Supabase Postgres through Hyperdrive (pooled, close to the database).
+  // Create it once with:
+  //   npx wrangler hyperdrive create founda-db --connection-string="<Supabase direct connection string>"
+  // then paste the id below. `localConnectionString` is what `npm run preview` uses.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "REPLACE_WITH_HYPERDRIVE_ID",
+      "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+    }
+  ],
+
+  // Workers AI, for the AI Founder Agent. Calls go through the "founda" AI
+  // Gateway (usage numbers only: logging of conversation text is off there).
+  // `remote: true` sends local development to the real Workers AI too, which
+  // needs `npx wrangler login` and counts against the account's daily allowance.
+  "ai": { "binding": "AI", "remote": true }
+
+  // NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_URL and
+  // NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are compiled in at build time: set them
+  // in the build environment, not here. Secrets: `npx wrangler secret put NAME`.
+}
